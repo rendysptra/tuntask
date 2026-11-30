@@ -281,7 +281,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/authStore'
 import { taskApi } from '../services/taskApi'
-import { HappyMascot, FriendMascot1, FriendMascot2, FriendMascot3, FriendMascot4, FriendMascot5, FriendMascot6 } from '../components/mascots'
+import { FriendMascot1, FriendMascot2, FriendMascot3, FriendMascot4, FriendMascot5, FriendMascot6 } from '../components/mascots'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -391,13 +391,13 @@ const addTask = async () => {
       title: newTask.value.title,
       description: newTask.value.description || null,
       dueDate: newTask.value.dueDate || null,
-      priority: newTask.value.priority,
-      status: 'TODO'
+      priority: newTask.value.priority
     })
     newTask.value = { title: '', description: '', dueDate: '', priority: 'MEDIUM' }
     fetchTasks()
   } catch (error) {
     console.error('Error adding task:', error)
+    alert('Gagal menambahkan task: ' + (error.response?.data?.message || error.message))
   }
 }
 
