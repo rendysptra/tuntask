@@ -1,7 +1,7 @@
 <template>
   <div class="login-container">
     <div class="login-card">
-      <h1>Logon</h1>
+      <h1>Login</h1>
       <form @submit.prevent="handleLogin">
         <div class="form-group">
           <label for="email">Email</label>
